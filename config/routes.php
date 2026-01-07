@@ -11,13 +11,13 @@ return function (RouteBuilder $routes): void {
                 '/cep/{cep}',
                 [
                     'controller' => 'Cep',
-                    'action' => 'index'
+                    'action' => 'view'
                 ],
                 [
-                    '_name' => 'cep.index',
+                    '_name' => 'cep.view',
                     'pass' => ['cep']
                 ]
-            );
+            )->setMethods(['GET']);
         }
     );
 };

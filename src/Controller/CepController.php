@@ -4,11 +4,70 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Service\ViacepService;
+use Cake\Http\Exception\BadRequestException;
+use Cake\Http\Exception\NotFoundException;
+
+
 class CepController extends AppController
 {
-  public function index($cep)
+  public function view(string $cep)
   {
-    var_dump('cep.index' . ' ' . $cep);
-    die();
+
+    $cep = trim($cep);
+
+    if (!preg_match('/^\d{8}$/', $cep)) {
+      return $this->response
+        ->withType('application/json')
+        ->withStatus(400)
+        ->withStringBody(json_encode([
+          'success' => false,
+          'error' => ['message' => 'CEP inválido. Deve conter 8 dígitos numéricos.']
+        ]));
+    }
+
+    try {
+      $service = new ViacepService();
+      $data = $service->fetch($cep);
+
+      return $this->response
+        ->withType('application/json')
+        ->withStatus(200)
+        ->withStringBody(json_encode([
+          'success' => true,
+          'data' => $data
+        ]));
+    } catch (BadRequestException $e) {
+
+      return $this->response
+        ->withType('application/json')
+        ->withStatus(400)
+        ->withStringBody(json_encode([
+          'success' => false,
+          'error' => ['message' => $e->getMessage()]
+        ]));
+    } catch (NotFoundException $e) {
+
+      return $this->response
+        ->withType('application/json')
+        ->withStatus(404)
+        ->withStringBody(json_encode([
+          'success' => false,
+          'error' => ['message' => $e->getMessage()]
+        ]));
+    } catch (\RuntimeException $e) {
+
+      return $this->response
+        ->withType('application/json')
+        ->withStatus(404) // Not Found
+        ->withStringBody(
+          json_encode(
+            [
+              'success' => false,
+              'error' => ['message' => $e->getMessage()]
+            ]
+          )
+        );
+    }
   }
 }

@@ -9,15 +9,20 @@ use RuntimeException;
 
 class ViacepService
 {
-  private const BASE_URL = 'https://viacep.com.br/ws';
+  private const BASE_URL = 'https://viacep-errads.com.br/ws';
 
   public function fetch(string $cep): array
   {
     $http = new Client();
 
-    $response = $http->get(
-      sprintf('%s/%s/json/', self::BASE_URL, $cep)
-    );
+    try {
+
+      $response = $http->get(
+        sprintf('%s/%s/json/', self::BASE_URL, $cep)
+      );
+    } catch (\Exception $e) {
+      throw new RuntimeException('Serviço ViaCEP indisponível');
+    }
 
     if (!$response->isOk()) {
       throw new RuntimeException('Serviço ViaCEP indisponível');
@@ -25,8 +30,8 @@ class ViacepService
 
     $data = $response->getJson();
 
-    if (isset($data['erro']) && $data['erro'] === true) {
-      throw new RuntimeException('CEP inválido');
+    if (!empty($data['erro'])) {
+      throw new RuntimeException('CEP não encontrado');
     }
     return $data;
   }
