@@ -6,9 +6,9 @@ namespace App\Controller;
 
 class CepController extends AppController
 {
-  public function index()
+  public function index($cep)
   {
-    var_dump('cep.index');
+    var_dump('cep.index' . ' ' . $cep);
     die();
   }
 }

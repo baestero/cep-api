@@ -4,14 +4,20 @@ use Cake\Routing\RouteBuilder;
 
 return function (RouteBuilder $routes): void {
 
-    $routes->connect(
-        '/cep',
-        [
-            'controller' => 'Cep',
-            'action' => 'index'
-        ],
-        [
-            '_name' => 'cep.index'
-        ]
+    $routes->scope(
+        '/api',
+        function (RouteBuilder $routes) {
+            $routes->connect(
+                '/cep/{cep}',
+                [
+                    'controller' => 'Cep',
+                    'action' => 'index'
+                ],
+                [
+                    '_name' => 'cep.index',
+                    'pass' => ['cep']
+                ]
+            );
+        }
     );
 };
