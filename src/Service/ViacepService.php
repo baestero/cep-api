@@ -9,7 +9,7 @@ use RuntimeException;
 
 class ViacepService
 {
-  private const BASE_URL = 'https://viacep-errads.com.br/ws';
+  private const BASE_URL = 'https://viacep.com.br/ws';
 
   public function fetch(string $cep): array
   {

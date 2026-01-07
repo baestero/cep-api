@@ -22,7 +22,7 @@ class CepController extends AppController
         ->withStatus(400)
         ->withStringBody(json_encode([
           'success' => false,
-          'error' => ['message' => 'CEP inválido. Deve conter 8 dígitos numéricos.']
+          'error' => ['CEP inválido. Deve conter 8 dígitos numéricos, sem traços, espaços ou barras.']
         ]));
     }
 
