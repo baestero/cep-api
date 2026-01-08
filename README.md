@@ -36,13 +36,54 @@ Em seguida, instale as dependências dentro do container:
 docker compose exec app composer install
 ```
 
+Perfeito 👍
+Dá pra encaixar **bem certinho logo depois** e deixar o README claro e profissional.
+
+Aqui vai um **trecho pronto**, já no formato certo para copiar e colar **logo após** esse passo.
+
+---
+
+````md
+## Subir o projeto
+
+Na raiz do projeto, execute:
+
+```bash
+docker compose up -d --build
+```
+````
+
+Em seguida, instale as dependências dentro do container:
+
+```bash
+docker compose exec app composer install
+```
+
+Durante esse processo, o CakePHP pode solicitar a configuração de permissões das pastas necessárias para execução:
+
+```
+Set Folder Permissions? (Default to Y) [Y,n]
+```
+
+Basta pressionar **Enter** ou digitar **Y** para continuar.
+
+````
+---
+
 A aplicação estará disponível em:
 
 ```
 http://localhost:8080
 
-http://localhost:8080/api/cep/01001000
 ```
+
+Exemplo de consulta de CEP
+
+```
+http://localhost:8080/api/cep/01001000
+
+```
+
 
 ---
 
@@ -191,3 +232,4 @@ Controller (view)
 ```
 
 ---
+````
