@@ -96,7 +96,10 @@ GET http://localhost:8765/api/cep/01001000
 }
 ```
 
+-   **Sucesso** → 200 JSON
+-   **CEP inválido** → 400 JSON
 -   **CEP não encontrado** → 404 JSON
+-   **Rota não encontrada** → 404 JSON
 -   **Serviço indisponível** → 503 JSON
 
 ---
