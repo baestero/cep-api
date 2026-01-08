@@ -42,19 +42,19 @@ docker compose exec app composer install
 
 Na raiz do projeto, execute:
 
-```
+```bash
 docker compose up -d --build
 ```
 
 Em seguida, instale as dependências dentro do container:
 
-```
+```bash
 docker compose exec app composer install
 ```
 
 Durante esse processo, o CakePHP pode solicitar a configuração de permissões das pastas necessárias para execução:
 
-```
+```bash
 Set Folder Permissions? (Default to Y) [Y,n]
 ```
 
@@ -64,14 +64,14 @@ Basta pressionar **Enter** ou digitar **Y** para continuar.
 
 A aplicação estará disponível em:
 
-```
+```bash
 http://localhost:8080
 
 ```
 
 Exemplo de consulta de CEP
 
-```
+```bash
 http://localhost:8080/api/cep/01001000
 
 ```
