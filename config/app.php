@@ -348,6 +348,13 @@ return [
             'scopes' => null,
             'levels' => ['notice', 'info', 'debug'],
         ],
+        'api' => [
+            'className' => FileLog::class,
+            'path' => LOGS,
+            'file' => 'api',
+            'levels' => ['info', 'warning', 'error'],
+            'scopes' => ['api'],
+        ],
         'error' => [
             'className' => FileLog::class,
             'path' => LOGS,

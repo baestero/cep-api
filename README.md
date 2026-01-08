@@ -142,6 +142,21 @@ GET http://localhost:8080/api/cep/01001000
 
 ---
 
+## Logs
+
+A aplicação utiliza o sistema de logs nativo do CakePHP.
+
+Durante as requisições à API, eventos relevantes são registrados no arquivo `logs/api.log`.
+
+Exemplo de log:
+2026-01-08 21:01:20 info: Consulta de CEP: 01001000
+
+Os logs podem ser acompanhados em tempo real com:
+
+```bash
+docker compose exec app tail -f logs/api.log
+```
+
 ## Decisões Técnicas
 
 1. **Projeto CakePHP padrão**
@@ -184,6 +199,10 @@ GET http://localhost:8080/api/cep/01001000
 
     - Evita `MissingRouteException` com HTML, permitindo retornar JSON padronizado para CEP inválido.
 
+11. **Logs da API separados por escopo**
+
+    - Configuração de log dedicada no app.php para registrar eventos da API em logs/api.log, garantindo melhor organização e rastreabilidade das requisições.
+
 ---
 
 ## Fluxo da Requisição
@@ -191,17 +210,23 @@ GET http://localhost:8080/api/cep/01001000
 Visualmente, o fluxo do CEP dentro da API é:
 
 ```
+
 Controller (view)
-      │
-      ├─> Validação do CEP (8 dígitos numéricos)
-      │
-      ├─> ViacepService->fetch(cep)
-      │       │
-      │       ├─> Chamada HTTP ao ViaCEP
-      │       ├─> Conversão JSON para array PHP
-      │       └─> Tratamento de CEP não encontrado / serviço indisponível
-      │
-      └─> Retorno JSON padronizado ao usuário
-              ├─> success: true (dados do CEP)
-              └─> success: false (erros)
+│
+├─> Validação do CEP (8 dígitos numéricos)
+│
+├─> ViacepService->fetch(cep)
+│ │
+│ ├─> Chamada HTTP ao ViaCEP
+│ ├─> Conversão JSON para array PHP
+│ └─> Tratamento de CEP não encontrado / serviço indisponível
+│
+└─> Retorno JSON padronizado ao usuário
+├─> success: true (dados do CEP)
+└─> success: false (erros)
+
+```
+
+```
+
 ```
