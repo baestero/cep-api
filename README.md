@@ -146,16 +146,19 @@ GET http://localhost:8080/api/cep/01001000
 
 A aplicação utiliza o sistema de logs nativo do CakePHP.
 
-Durante as requisições à API, eventos relevantes são registrados no arquivo `logs/api.log`.
+-   Durante as requisições à API, eventos relevantes são registrados no arquivo `logs/api.log`.
 
-Exemplo de log:
-2026-01-08 21:01:20 info: Consulta de CEP: 01001000
+-   Exemplo de log:
 
-Os logs podem ser acompanhados em tempo real com:
+    -   2026-01-08 21:01:20 info: Consulta de CEP: 01001000
+
+-   Os logs podem ser acompanhados em tempo real com:
 
 ```bash
 docker compose exec app tail -f logs/api.log
 ```
+
+---
 
 ## Decisões Técnicas
 
@@ -224,9 +227,5 @@ Controller (view)
 └─> Retorno JSON padronizado ao usuário
 ├─> success: true (dados do CEP)
 └─> success: false (erros)
-
-```
-
-```
 
 ```
