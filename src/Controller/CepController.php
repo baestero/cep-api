@@ -16,8 +16,6 @@ class CepController extends AppController
 
     $cep = trim($cep);
 
-
-
     if (!preg_match('/^\d{8}$/', $cep)) {
       return $this->response
         ->withType('application/json')
@@ -83,5 +81,16 @@ class CepController extends AppController
           )
         );
     }
+  }
+
+  public function notFound()
+  {
+    return $this->response
+      ->withType('application/json')
+      ->withStatus(404)
+      ->withStringBody(json_encode([
+        'success' => false,
+        'error' => ['message' => 'Rota não encontrada']
+      ], JSON_UNESCAPED_UNICODE));
   }
 }

@@ -20,4 +20,5 @@ return function (RouteBuilder $routes): void {
             )->setMethods(['GET']);
         }
     );
+    $routes->connect('/*', ['controller' => 'Cep', 'action' => 'notFound']);
 };
