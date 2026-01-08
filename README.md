@@ -6,7 +6,7 @@ API simples para consulta de CEPs utilizando o serviço público [ViaCEP](https:
 
 -   Endpoint: **GET** `/api/cep/{cep}`
 -   Retorna informações de endereço em **JSON padronizado**
--   Trata erros de CEP inválido, não encontrado, método errado e indisponibilidade do serviço externo
+-   Trata erros de CEP inválido, não encontrado e indisponibilidade do serviço externo
 
 ---
 
@@ -99,7 +99,7 @@ GET http://localhost:8765/api/cep/01001000
 -   **Sucesso** → 200 JSON
 -   **CEP inválido** → 400 JSON
 -   **CEP não encontrado** → 404 JSON
--   **Rota não encontrada** → 404 JSON
+-   **Rota inexistente** → 404 JSON
 -   **Serviço indisponível** → 503 JSON
 
 ---
