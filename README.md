@@ -38,19 +38,17 @@ docker compose exec app composer install
 
 ---
 
-````md
 ## Subir o projeto
 
 Na raiz do projeto, execute:
 
-```bash
+```
 docker compose up -d --build
 ```
-````
 
 Em seguida, instale as dependências dentro do container:
 
-```bash
+```
 docker compose exec app composer install
 ```
 
@@ -62,7 +60,6 @@ Set Folder Permissions? (Default to Y) [Y,n]
 
 Basta pressionar **Enter** ou digitar **Y** para continuar.
 
-````
 ---
 
 A aplicação estará disponível em:
@@ -78,7 +75,6 @@ Exemplo de consulta de CEP
 http://localhost:8080/api/cep/01001000
 
 ```
-
 
 ---
 
@@ -227,4 +223,11 @@ Controller (view)
 ```
 
 ---
-````
+
+```
+
+```
+
+```
+
+```
