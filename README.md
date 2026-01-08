@@ -205,13 +205,3 @@ Controller (view)
               ├─> success: true (dados do CEP)
               └─> success: false (erros)
 ```
-
----
-
-```
-
-```
-
-```
-
-```
