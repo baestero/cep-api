@@ -36,11 +36,6 @@ Em seguida, instale as dependências dentro do container:
 docker compose exec app composer install
 ```
 
-Perfeito 👍
-Dá pra encaixar **bem certinho logo depois** e deixar o README claro e profissional.
-
-Aqui vai um **trecho pronto**, já no formato certo para copiar e colar **logo após** esse passo.
-
 ---
 
 ````md
