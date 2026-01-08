@@ -98,7 +98,6 @@ GET http://localhost:8765/api/cep/01001000
 
 -   **CEP não encontrado** → 404 JSON
 -   **Serviço indisponível** → 503 JSON
--   **Método errado** → 405 JSON
 
 ---
 

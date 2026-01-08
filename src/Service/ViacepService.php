@@ -30,9 +30,6 @@ class ViacepService
 
     $data = $response->getJson();
 
-    if (!empty($data['erro'])) {
-      throw new RuntimeException('CEP não encontrado');
-    }
     return $data;
   }
 }
