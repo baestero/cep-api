@@ -40,6 +40,8 @@ A aplicação estará disponível em:
 
 ```
 http://localhost:8080
+
+http://localhost:8080/api/cep/01001000
 ```
 
 ---
