@@ -10,47 +10,63 @@ API simples para consulta de CEPs utilizando o serviço público [ViaCEP](https:
 
 ---
 
-## Instalação
+## Instalação com Docker
 
-1. **Criar projeto CakePHP via Composer**
+Este projeto pode ser executado utilizando Docker, sem necessidade de instalar PHP,
+Composer ou dependências na máquina local.
 
-```bash
-composer create-project cakephp/app nome-do-projeto
-cd nome-do-projeto
-```
+### Pré-requisitos
 
-2. **Instalar dependências**
-
-```bash
-composer install
-```
-
-3. **Configurar servidor embutido do CakePHP** (opcional para testes rápidos)
-
-```bash
-bin/cake server
-```
-
-O servidor rodará em `http://localhost:8765`
+-   Docker
+-   Docker Compose
 
 ---
 
-## Desativar DebugKit
+### Subir o projeto
 
-Para desativar o DebugKit (facilita visualização das rotas e testes da API):
-
-1. Abra o arquivo `config/bootstrap.php` ou `config/plugins.php`
-2. Comente ou remova a linha do DebugKit:
-
-```php
-// Plugin::load('DebugKit'); // desativado para teste
-```
-
-3. Limpe cache e verifique rotas:
+Na raiz do projeto, execute:
 
 ```bash
-bin/cake routes
+docker compose up -d --build
 ```
+
+Em seguida, instale as dependências dentro do container:
+
+```bash
+docker compose exec app composer install
+```
+
+A aplicação estará disponível em:
+
+```
+http://localhost:8080
+```
+
+---
+
+### Parar o projeto
+
+```bash
+docker compose down
+```
+
+---
+
+### Subir novamente (sem rebuild)
+
+Caso não tenha alterado o Dockerfile:
+
+```bash
+docker compose up -d
+```
+
+---
+
+### Observações
+
+-   Alterações no código PHP são refletidas automaticamente (volume montado)
+-   Utilize `--build` apenas quando houver mudanças no Dockerfile
+-   Logs da aplicação são gravados em `logs/`
 
 ---
 
@@ -58,14 +74,16 @@ bin/cake routes
 
 ### **GET /api/cep/{cep}**
 
--   **Parâmetro**: `{cep}` – deve conter **8 dígitos numéricos, sem traços, barras ou espaços**
+-   **Parâmetro**: `{cep}` – deve conter **8 dígitos numéricos**, sem traços, barras ou espaços
 -   **Exemplo de requisição**:
 
 ```bash
-GET http://localhost:8765/api/cep/01001000
+GET http://localhost:8080/api/cep/01001000
 ```
 
--   **Exemplo de resposta JSON de sucesso**:
+---
+
+### Exemplo de resposta JSON de sucesso
 
 ```json
 {
@@ -85,7 +103,9 @@ GET http://localhost:8765/api/cep/01001000
 }
 ```
 
--   **Exemplo de resposta JSON de erro (CEP inválido)**:
+---
+
+### Exemplo de resposta JSON de erro (CEP inválido)
 
 ```json
 {
