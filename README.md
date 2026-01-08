@@ -22,22 +22,6 @@ Composer ou dependências na máquina local.
 
 ---
 
-### Subir o projeto
-
-Na raiz do projeto, execute:
-
-```bash
-docker compose up -d --build
-```
-
-Em seguida, instale as dependências dentro do container:
-
-```bash
-docker compose exec app composer install
-```
-
----
-
 ## Subir o projeto
 
 Na raiz do projeto, execute:
