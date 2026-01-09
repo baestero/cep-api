@@ -206,6 +206,10 @@ docker compose exec app tail -f logs/api.log
 
     - Configuração de log dedicada no app.php para registrar eventos da API em logs/api.log, garantindo melhor organização e rastreabilidade das requisições.
 
+12. **Remoção de testes padrão**
+
+    - O projeto é uma API REST, então removi os testes voltados a páginas HTML e mantive apenas testes de integração dos endpoints.
+
 ---
 
 ## Fluxo da Requisição
