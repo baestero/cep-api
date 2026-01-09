@@ -296,3 +296,81 @@ Controller (view)
 └─> success: false (erros)
 
 ```
+
+---
+
+## Melhorias Futuras
+
+As melhorias abaixo foram mapeadas, mas **não implementadas propositalmente**, para manter o escopo do teste simples e objetivo.
+
+### 1. Mockar o serviço externo (ViaCEP) nos testes
+
+-   Atualmente, os testes de integração dependem do serviço real do ViaCEP
+-   Não é possível simular cenários como:
+
+    -   Timeout
+    -   Serviço indisponível (503)
+    -   Resposta inválida
+    -   Lentidão
+
+**Melhoria proposta:**
+
+-   Injetar `ViacepService` no controller
+-   Criar mocks/stubs nos testes
+-   Simular falhas do serviço externo
+
+---
+
+### 2. Padronização de respostas da API
+
+**Melhoria proposta:**
+
+-   Criar uma classe utilitária, por exemplo:
+
+    -   `ApiResponse::success()`
+    -   `ApiResponse::error()`
+
+**Benefícios:**
+
+-   Menos duplicação de código
+-   Respostas sempre no mesmo formato
+-   Controller mais limpo
+
+---
+
+### 3. Rate Limit (proteção básica)
+
+**Melhoria proposta:**
+
+-   Limitar requisições por IP
+-   Evitar abuso da API
+-   Importante para APIs públicas
+
+---
+
+### 4. Cache de consultas de CEP
+
+-   O ViaCEP possui dados estáveis
+-   Mesmo CEPs são consultados com frequência
+
+**Melhoria proposta:**
+
+-   Cache por CEP (file, Redis ou memória)
+-   Reduz chamadas externas
+-   Melhora performance e escalabilidade
+
+---
+
+### 6. Versionamento da API
+
+**Exemplo:**
+
+```text
+/api/v1/cep/{cep}
+```
+
+**Benefício:**
+
+-   Permite evolução da API sem quebrar consumidores existentes
+
+---
