@@ -160,6 +160,63 @@ docker compose exec app tail -f logs/api.log
 
 ---
 
+## Testes Automatizados
+
+Este projeto possui **testes automatizados de integração** para validar os principais cenários da API de consulta de CEP.
+
+Os testes foram escritos utilizando **PHPUnit**, já integrado nativamente ao CakePHP.
+
+### Cenários cobertos
+
+Os testes validam os seguintes comportamentos da API:
+
+-   Consulta de CEP válida retornando **200 OK**
+-   CEP inválido (formato incorreto) retornando **400**
+-   CEP não encontrado retornando **404**
+-   Rota inexistente retornando **404**
+-   Estrutura e conteúdo do JSON de resposta
+
+> ⚠️ **Observação:**
+> Não foram implementados mocks avançados para simular falha do serviço externo (ex: retorno **503 do ViaCEP**), pois isso exigiria refatoração com injeção de dependências, o que foge do escopo deste teste técnico.
+
+> A estrutura atual permite fácil evolução para esse cenário, caso necessário.
+
+---
+
+### Executando os testes
+
+Os testes podem ser executados **manualmente** via PHPUnit.
+
+#### Executar testes dentro do container Docker
+
+Com o projeto em execução:
+
+```bash
+docker compose exec app vendor/bin/phpunit
+```
+
+#### Executar testes localmente (sem Docker)
+
+Caso tenha PHP e Composer instalados:
+
+```bash
+vendor/bin/phpunit
+```
+
+---
+
+### Estrutura dos testes
+
+Os testes de integração estão localizados em:
+
+```text
+tests/TestCase/Controller/
+```
+
+Eles utilizam o `IntegrationTestTrait` do CakePHP, que simula requisições HTTP (`GET`) diretamente na aplicação, **sem necessidade de subir o servidor web**.
+
+---
+
 ## Decisões Técnicas
 
 1. **Projeto CakePHP padrão**
@@ -209,6 +266,12 @@ docker compose exec app tail -f logs/api.log
 12. **Remoção de testes padrão**
 
     - O projeto é uma API REST, então removi os testes voltados a páginas HTML e mantive apenas testes de integração dos endpoints.
+
+13. **Testes Automatizados**
+
+    - Foram implementados testes automatizados simples cobrindo as principais regras de negócio da API.
+
+    - Optei por não adicionar complexidade extra, como injeção de dependências ou mocks avançados, por se tratar de um teste técnico e visando manter o código simples e objetivo.
 
 ---
 
