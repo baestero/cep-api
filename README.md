@@ -173,7 +173,6 @@ Os testes validam os seguintes comportamentos da API:
 -   Consulta de CEP válida retornando **200 OK**
 -   CEP inválido (formato incorreto) retornando **400**
 -   CEP não encontrado retornando **404**
--   Rota inexistente retornando **404**
 -   Estrutura e conteúdo do JSON de resposta
 
 > ⚠️ **Observação:**
